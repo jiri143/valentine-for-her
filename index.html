@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffb6b6, #ffd1d1);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.5rem;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main card */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 75, 75, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: cardAppear 1s ease-out;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Heart animation */
+        .main-heart {
+            font-size: 5rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 20px rgba(255, 75, 75, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            35% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.1);
+            }
+            55% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(255, 51, 102, 0.2);
+        }
+
+        .to-name {
+            font-size: 2rem;
+            color: #444;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .message {
+            color: #666;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255, 230, 230, 0.5);
+            border-radius: 20px;
+            border-left: 5px solid #ff3366;
+            text-align: left;
+        }
+
+        .message p {
+            margin-bottom: 1rem;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            color: #ff3366;
+            margin-top: 1rem;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .roses {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-size: 2rem;
+        }
+
+        .countdown {
+            background: #ff3366;
+            color: white;
+            padding: 1rem;
+            border-radius: 50px;
+            margin: 2rem 0 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .music-btn {
+            background: none;
+            border: 2px solid #ff3366;
+            color: #ff3366;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        .music-btn:hover {
+            background: #ff3366;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #ffb6b6, #ffd1d1);
+            border-radius: 15px;
+            padding: 2rem 0.5rem;
+            font-size: 2rem;
+            border: 2px dashed #ff3366;
+            color: #ff3366;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ffd1d1, #ffb6b6);
+        }
+
+        .message-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ffb6b6;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin: 1rem 0;
+            resize: none;
+        }
+
+        .send-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #ff1a4f;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            margin-top: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Surprise popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            animation: popIn 0.5s;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .popup-content {
+            font-size: 2rem;
+            color: #ff3366;
+        }
+
+        .close-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #ff3366;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Main card -->
+    <div class="card">
+        <div class="main-heart">❤️</div>
+        <h1>Happy Valentine's Day!</h1>
+        <div class="to-name" id="toName"></div>
+
+        <div class="roses">
+            🌹 🌹 🌹
+        </div>
+
+        <div class="message">
+            <p>My Dearest <span id="herName"></span>,</p>
+            <p>On this special day of love, I want you to know how much you mean to me. Every moment with you is like a beautiful dream come true. Your smile lights up my world, and your love makes every day feel like Valentine's Day.</p>
+            <p>You are the most wonderful person I've ever met, and I'm so grateful to have you in my life. Thank you for being you, for your love, your kindness, and for making my life so much better just by being in it.</p>
+            <p>I love you more than all the roses in the world! ❤️</p>
+            <div class="signature">
+                Forever yours,<br>
+                <span id="fromName">[Your Name]</span>
+            </div>
+        </div>
+
+        <!-- Photo gallery placeholders -->
+        <div class="photo-gallery">
+            <div class="photo-placeholder" onclick="showPhoto(1)">📸 1</div>
+            <div class="photo-placeholder" onclick="showPhoto(2)">📸 2</div>
+            <div class="photo-placeholder" onclick="showPhoto(3)">📸 3</div>
+        </div>
+
+        <!-- Countdown timer -->
+        <div class="countdown" id="countdown"></div>
+
+        <!-- Music button -->
+        <button class="music-btn" onclick="playMusic()">
+            🎵 Play Our Song 🎵
+        </button>
+
+        <!-- Message box -->
+        <div class="message-box">
+            <h3>💌 Send a Valentine's Wish 💌</h3>
+            <textarea id="loveMessage" placeholder="Write your message here..." rows="3"></textarea>
+            <button class="send-btn" onclick="sendMessage()">Send Love ❤️</button>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ just for you
+        </div>
+    </div>
+
+    <!-- Surprise popup -->
+    <div class="overlay" id="overlay"></div>
+    <div class="popup" id="popup">
+        <div class="popup-content" id="popupContent"></div>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        // Get the names (you can change these!)
+        const herName = "Crush"; // Change this to her name
+        const yourName = "Your Name"; // Change this to your name
+
+        document.getElementById('toName').innerHTML = `To: ${herName}`;
+        document.getElementById('herName').innerHTML = herName;
+        document.getElementById('fromName').innerHTML = yourName;
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const colors = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-bg';
+                    heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                    heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                    heart.style.opacity = 0.3;
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 8000);
+                }, i * 200);
+            }
+        }
+
+        // Create hearts every 3 seconds
+        setInterval(createFloatingHearts, 3000);
+        createFloatingHearts();
+
+        // Countdown to next Valentine's Day
+        function updateCountdown() {
+            const today = new Date();
+            const valentineDay = new Date(today.getFullYear(), 1, 14);
+            
+            if (today > valentineDay) {
+                valentineDay.setFullYear(valentineDay.getFullYear() + 1);
+            }
+            
+            const diffTime = valentineDay - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('countdown').innerHTML = 
+                `❤️ ${diffDays} days until next Valentine's Day ❤️`;
+        }
+        
+        updateCountdown();
+
+        // Music function (you can add a real song URL)
+        function playMusic() {
+            const popup = document.getElementById('popup');
+            const overlay = document.getElementById('overlay');
+            const content = document.getElementById('popupContent');
+            
+            content.innerHTML = '🎵 "You Are So Beautiful" 🎵<br><br>🎶 Playing in your heart! 🎶';
+            popup.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Photo gallery function
+        function showPhoto(num) {
+            const popup = document.getElementById('popup');
+            const overlay = document.getElementById('overlay');
+            const content = document.getElementById('popupContent');
+            
+            const messages = [
+                '📸 Our first memory together!',
+                '📸 Beautiful smile!',
+                '📸 Perfect moment!'
+            ];
+            
+            content.innerHTML = `❤️ ${messages[num-1]} ❤️<br><br>✨ Add your photo here! ✨`;
+            popup.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Send message function
+        function sendMessage() {
+            const message = document.getElementById('loveMessage').value;
+            const popup = document.getElementById('popup');
+            const overlay = document.getElementById('overlay');
+            const content = document.getElementById('popupContent');
+            
+            if (message.trim() === '') {
+                content.innerHTML = '💕 Please write a message first! 💕';
+            } else {
+                content.innerHTML = `💌 Message sent with love! 💌<br><br>"${message}"`;
+                document.getElementById('loveMessage').value = '';
+            }
+            
+            popup.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Close popup
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // Click outside popup to close
+        document.getElementById('overlay').onclick = closePopup;
+
+        // Surprise when page loads
+        window.onload = function() {
+            setTimeout(() => {
+                const popup = document.getElementById('popup');
+                const overlay = document.getElementById('overlay');
+                const content = document.getElementById('popupContent');
+                
+                content.innerHTML = '❤️ SURPRISE! ❤️<br><br>You are loved! 💕';
+                popup.style.display = 'block';
+                overlay.style.display = 'block';
+                
+                setTimeout(closePopup, 3000);
+            }, 1000);
+        };
+
+        // Add romantic quotes that change
+        const quotes = [
+            "You are my sunshine on a rainy day ☀️",
+            "Every love story is beautiful, but ours is my favorite 📖",
+            "You had me at hello 👋",
+            "I love you more than coffee ☕❤️",
+            "You're the reason I believe in love 💕"
+        ];
+
+        let quoteIndex = 0;
+        setInterval(() => {
+            const messageDiv = document.querySelector('.message p:nth-child(4)');
+            if (messageDiv) {
+                messageDiv.innerHTML = quotes[quoteIndex];
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
